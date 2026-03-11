@@ -1,0 +1,15 @@
+{
+  "name": "diditchange",
+  "private": true,
+  "scripts": {
+    "dev": "npx concurrently --names \"server,client\" --prefix-colors \"blue,green\" \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && NODE_ENV=development npm run dev",
+    "dev:client": "cd client && NODE_ENV=development npm run dev",
+    "install:all": "cd server && NODE_ENV=development npm install --include=dev && cd ../client && NODE_ENV=development npm install --include=dev",
+    "prisma:migrate": "cd server && npx prisma migrate dev",
+    "prisma:generate": "cd server && npx prisma generate"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
